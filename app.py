@@ -1,4 +1,4 @@
-"""临时联调页。交付界面的导航、布局和统一配色留到两端接通后再做。"""
+"""Streamlit 媒体预览与特征检查。"""
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -7,9 +7,9 @@ import streamlit as st
 from shared.adapter import Adapter
 from shared.spec import DIMS, LEVELS, ROOT, VISUALS
 
-st.set_page_config(page_title="实验四 · 模块预览", layout="wide")
-st.title("实验四 · 模块预览")
-st.caption("开发用页面  /  这里检查文件、特征和扰动。分类、检索与异常检测由组长后续接入。")
+st.set_page_config(page_title="Multimodal Retrieval · 媒体预览", layout="wide")
+st.title("Multimodal Retrieval · 媒体预览")
+st.caption("预览图像或录音，查看文件属性。上传的文件仅在本地临时目录中处理。")
 names = {"image": "图像", "audio": "音频"}
 available = [m for m in DIMS if (ROOT / m / "api.py").is_file()]
 m = st.radio("选择模块", available, format_func=names.get, horizontal=True)
@@ -18,7 +18,7 @@ is_pic = m == "image"
 types = ["png", "jpg", "jpeg"] if is_pic else ["wav"]
 upload = st.file_uploader("上传本地样本", type=types, key=m)
 if upload is None:
-    st.info("可先用自己手头的一个文件试读。数据清单和另一位同学的代码都可以晚些接入。")
+    st.info("选择 JPG 或 PNG 图像。" if is_pic else "选择 WAV 音频。")
     st.stop()
 
 
@@ -30,7 +30,7 @@ def show(path):
     st.json(adapter.inspect(path))
 
 
-with TemporaryDirectory(prefix="lab4_preview_") as folder:
+with TemporaryDirectory(prefix="media_preview_") as folder:
     path = Path(folder) / ("input" + Path(upload.name).suffix.lower())
     path.write_bytes(upload.getvalue())
     try:
@@ -55,6 +55,6 @@ with TemporaryDirectory(prefix="lab4_preview_") as folder:
             show(dst)
             st.download_button("另存处理结果", dst.read_bytes(), file_name=dst.name)
     except NotImplementedError as exc:
-        st.info(f"{exc}。请在 {m}/api.py 里完成对应函数。")
+        st.info(f"{exc}。")
     except Exception as exc:
         st.error(f"检查失败 · {type(exc).__name__} · {exc}")

@@ -1,4 +1,4 @@
-"""开发环境自检，与队员实现进度、数据是否交齐无关。"""
+"""检查 Python 版本、依赖和媒体模块入口。"""
 import importlib
 from importlib.metadata import version, PackageNotFoundError
 from pathlib import Path
@@ -27,9 +27,8 @@ def main():
         importlib.import_module(name)
     active = [m for m in DIMS if (ROOT / m / "api.py").is_file()]
     if not active:
-        raise SystemExit("没有发现任何模态入口，请完整解压开发包。")
-    print("[OK] 环境依赖可用。当前开发目录", ", ".join(active))
-    print("这一步只检查环境，不计为功能验收。")
+        raise SystemExit("未找到 image/api.py 或 audio/api.py。")
+    print("[OK] 环境依赖可用。已发现模块", ", ".join(active))
 
 
 if __name__ == "__main__":

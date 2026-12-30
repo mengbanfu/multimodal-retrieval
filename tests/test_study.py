@@ -1,4 +1,4 @@
-"""不依赖正式媒体。教学小例子和接入边界的回归测试。"""
+"""验证示例数据和媒体适配器的评估流程。"""
 import json
 from types import SimpleNamespace
 
@@ -10,7 +10,7 @@ from core.evaluation import Batch, check_splits, classification_metrics, retriev
 from shared.spec import DIMS, LEVELS
 from tools.knn_walkthrough import IDS, Q, X, Y, manual_knn
 from tools.study import study
-from tools.study_data import course_splits, digits_splits, perturbations
+from tools.study_data import media_splits, digits_splits, perturbations
 
 
 @pytest.mark.parametrize("k,label", [(1, "cat"), (3, "dog"), (5, "cat")])
@@ -62,7 +62,7 @@ def test_practice_pipeline_has_frozen_threshold():
 
 
 @pytest.mark.parametrize("modality", ["image", "audio"])
-def test_course_integration_on_fake_adapter(tmp_path, monkeypatch, modality):
+def test_media_integration_on_fake_adapter(tmp_path, monkeypatch, modality):
     # 只测试选行和调用顺序，正式文件检查另见 test_data.py。
     import csv
     from shared.spec import FIELDS, LABELS
@@ -90,9 +90,9 @@ def test_course_integration_on_fake_adapter(tmp_path, monkeypatch, modality):
     adapter = SimpleNamespace(name=modality, api=SimpleNamespace(READY=False),
                               features=features, transform=transform)
     with pytest.raises(ValueError, match="尚未完成"):
-        course_splits(adapter, "all", root=tmp_path)
+        media_splits(adapter, "all", root=tmp_path)
     adapter.api.READY = True
-    (train, val, test), paths = course_splits(adapter, "all", root=tmp_path)
+    (train, val, test), paths = media_splits(adapter, "all", root=tmp_path)
     assert test is None and not any(name.startswith("test") for name in seen)
     assert train.x.shape == (5, DIMS[modality]["all"])
     outputs = list(perturbations(val, adapter, paths))
@@ -100,5 +100,5 @@ def test_course_integration_on_fake_adapter(tmp_path, monkeypatch, modality):
     assert all(np.array_equal(batch.ids, val.ids) for _, batch in outputs)
     assert {row[0] for row in calls} == set(val.ids)
     assert len({row[-1] for row in calls}) == len(val.ids)
-    (_, _, held_out), _ = course_splits(adapter, "all", True, root=tmp_path)
+    (_, _, held_out), _ = media_splits(adapter, "all", True, root=tmp_path)
     assert set(held_out.ids).isdisjoint(train.ids) and set(held_out.ids).isdisjoint(val.ids)

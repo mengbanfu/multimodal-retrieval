@@ -1,4 +1,4 @@
-"""第 2～5 课。默认只使用本机教学数据、只看验证集，逐步增加比较项。"""
+"""在同一批查询上比较分类、检索、异常检测和扰动结果。"""
 import argparse
 from datetime import datetime
 import json
@@ -12,7 +12,7 @@ from core.engine import train_models, SIZES
 from core.evaluation import classification_metrics, retrieval_metrics
 from shared.adapter import Adapter
 from shared.spec import DIMS, LABELS, ROOT, SEED
-from tools.study_data import course_splits, digit_view, digits_splits, perturbations
+from tools.study_data import media_splits, digit_view, digits_splits, perturbations
 
 
 def evaluate(models, queries, classes, *, step, detector=None):
@@ -59,7 +59,7 @@ def study(args, feature, *, engine=None):
         classes = list("01234")
     else:
         adapter = Adapter(args.source)
-        (train, val, test), paths = course_splits(adapter, feature, args.test)
+        (train, val, test), paths = media_splits(adapter, feature, args.test)
         classes = list(LABELS)
 
     original = test if args.test else val
@@ -125,7 +125,7 @@ def main():
     parser.add_argument("--save", action="store_true", help="在 artifacts/study 下保存本次 JSON")
     args = parser.parse_args()
     if args.source == "digits":
-        print("练习数据 · sklearn 手写数字 0～4，与实验四真实成绩无关。")
+        print("数据源 · scikit-learn 手写数字 0～4。")
     features = list(SIZES[args.source]) if args.feature == "sweep" else [args.feature]
     try:
         reports = [study(args, f) for f in features]

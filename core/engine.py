@@ -1,4 +1,4 @@
-"""组长端的统一入口。分类、检索、异常和 PCA 共用同一批训练样本。"""
+"""分类、检索、异常检测和 PCA 共用训练数据与预处理参数。"""
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -89,10 +89,10 @@ class Engine:
         from shared.adapter import Adapter
         from core.archive import digest
         if self.source == "digits":
-            raise ValueError("教学模型仅接收数字向量")
+            raise ValueError("digits 模型仅接收数字向量")
         adapter = Adapter(self.source)
         if not adapter.api.READY:
-            raise ValueError(f"{self.source} 尚未交付")
+            raise ValueError(f"{self.source} 模块尚未启用")
         path = Path(path)
         # 文件改名后也能从检索库排除完全相同的原样本。分类不做留一法。
         identical = self.provenance.get("train_by_hash", {}).get(digest(path))

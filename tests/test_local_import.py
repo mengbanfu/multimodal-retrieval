@@ -1,4 +1,4 @@
-"""以临时的五类小录音模拟本机 ESC-50 文件夹，检查从导入到数据验收。"""
+"""用临时 WAV 文件验证 ESC-50 导入和清单检查。"""
 import csv
 from collections import Counter
 import numpy as np
@@ -13,7 +13,7 @@ from tools.select_esc50 import MAPPING, run
 
 def test_local_esc_import(tmp_path):
     esc = tmp_path / "演示库"
-    project = tmp_path / "lab4"
+    project = tmp_path / "project"
     (esc / "meta").mkdir(parents=True)
     (esc / "audio").mkdir()
     (esc / "LICENSE").write_text("test only", encoding="utf-8")

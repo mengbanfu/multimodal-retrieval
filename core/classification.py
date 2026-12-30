@@ -1,4 +1,4 @@
-"""第二步。用同一份训练数据更换分类方法，参数的含义见组长教程。"""
+"""在相同的训练数据上比较分类器。"""
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.svm import SVC

@@ -1,4 +1,4 @@
-"""由 study 的汇总结果绘制课程静态图，全部特征共用同一组样本。"""
+"""从同一批样本的评估结果生成对比图。"""
 from collections import defaultdict
 
 import matplotlib as mpl
@@ -9,7 +9,7 @@ import numpy as np
 from shared.spec import NAMES
 
 
-SOURCES = {"digits": "手写数字（教学）", "image": "图像", "audio": "音频"}
+SOURCES = {"digits": "手写数字", "image": "图像", "audio": "音频"}
 FEATURES = {"row": "行均值", "col": "列均值", "profile": "行列均值",
             "color": "颜色", "texture": "纹理", "edge": "边缘", "time": "时域",
             "spectrum": "频谱", "mfcc": "MFCC", "all": "全部特征"}

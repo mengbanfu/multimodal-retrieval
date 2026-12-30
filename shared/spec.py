@@ -1,4 +1,4 @@
-"""实验四 v1.0 公用约定。变更接口要同步两名同学。"""
+"""媒体接口版本、标签、特征维数和扰动参数。"""
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]

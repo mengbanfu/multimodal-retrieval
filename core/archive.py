@@ -26,7 +26,7 @@ def versions():
 
 
 def provenance(source, root=ROOT):
-    """记录课程清单、训练/验证媒体与提取代码的版本。测试媒体不用于拟合。"""
+    """记录数据清单、训练/验证媒体与提取代码的版本。测试媒体不用于拟合。"""
     if source == "digits":
         return {"dataset": "sklearn.load_digits/0-4", "seed": SEED}
     if source not in ("image", "audio"):

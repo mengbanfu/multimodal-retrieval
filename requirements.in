@@ -12,4 +12,3 @@ numba==0.61.2
 soundfile==0.13.1
 streamlit==1.46.1
 pytest==8.4.1
-Markdown==3.7

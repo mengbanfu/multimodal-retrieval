@@ -26,7 +26,6 @@ kiwisolver==1.5.1
 lazy-loader==0.6
 librosa==0.11.0
 llvmlite==0.44.0
-markdown==3.7
 markupsafe==3.0.4
 matplotlib==3.10.3
 msgpack==1.2.4

@@ -1,4 +1,4 @@
-"""A · 图像模块公开入口。可将细节拆到本包的其他文件，用相对导入。"""
+"""图像处理接口。"""
 from pathlib import Path
 
 import numpy as np
@@ -11,7 +11,7 @@ PathLike = str | Path
 
 
 def inspect_image(path: PathLike) -> dict:
-    """读取原文件属性。已给出最小实现，请实测并补充边界测试。"""
+    """读取原文件属性，保留原始格式及通道数。"""
     path = Path(path)
     if not path.is_file():
         raise FileNotFoundError(path)

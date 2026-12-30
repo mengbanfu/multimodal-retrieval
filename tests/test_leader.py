@@ -1,4 +1,4 @@
-"""组长集成测试。临时 PNG/WAV 是占位输入，真实队员代码没有被改写。"""
+"""用临时 PNG 和 WAV 验证训练、加载和推理。"""
 import csv
 from importlib import import_module
 import json
@@ -70,7 +70,7 @@ def test_roundtrip_and_guardrails(tmp_path, monkeypatch):
         load_engine(folder)
 
 
-def test_course_inference_with_synthetic_fixtures(tmp_path, monkeypatch):
+def test_media_inference_with_synthetic_fixtures(tmp_path, monkeypatch):
     from tests.test_data import DataTests
     fixture = DataTests()
     fixture.root = tmp_path

@@ -1,4 +1,4 @@
-"""上层应用按模态加载一个 api.py，不要求另一名同学的实现已安装。"""
+"""按需加载指定模态的媒体接口。"""
 from importlib import import_module
 
 import numpy as np

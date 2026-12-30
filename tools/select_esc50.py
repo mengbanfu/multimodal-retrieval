@@ -1,4 +1,4 @@
-"""可选。只读队员本机的 ESC-50 解压目录，在空的音频项目里导入 5 × 25 段。"""
+"""从本地 ESC-50 目录导入五类声音，按原始录音去重。"""
 import argparse
 import csv
 from pathlib import Path

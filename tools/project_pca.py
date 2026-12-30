@@ -33,7 +33,7 @@ def save_projection(data, source, feature, out: Path):
         writer.writerows(rows)
     palette = ("#00629b", "#c65508", "#00836c", "#7951a5", "#a73162")
     classes = list("01234") if source == "digits" else LABELS
-    name = {"digits": "手写数字练习", "image": "图像", "audio": "音频"}[source]
+    name = {"digits": "手写数字", "image": "图像", "audio": "音频"}[source]
     split = rows[-1]["split"]
     split_name = "验证集" if split == "val" else "测试集"
     n = sum(r["split"] == "train" for r in rows)

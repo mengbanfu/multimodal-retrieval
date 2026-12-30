@@ -1,4 +1,4 @@
-"""用本地手写数字及临时占位文件检查评估入口，不接触课程样本。"""
+"""用手写数字和临时媒体文件验证异常检测流程。"""
 import csv
 import json
 from types import SimpleNamespace
@@ -25,15 +25,15 @@ def _csv(path, fields, rows):
         writer.writerows(rows)
 
 
-def test_teaching_check(tmp_path, monkeypatch):
-    out = tmp_path / "教学"
+def test_digits_check(tmp_path, monkeypatch):
+    out = tmp_path / "手写数字"
     model = _engine("digits")
     monkeypatch.setattr(cli, "load_engine", lambda path: model)
     monkeypatch.setattr("sys.argv", ["check_anomalies", "mock", "--out", str(out)])
     cli.main()
     summary = json.loads((out / "summary.json").read_text(encoding="utf-8"))
     assert summary["n_normal"] == summary["n_abnormal"] == 25
-    assert "教学" in summary["scope"]
+    assert "手写数字" in summary["scope"] and "5～9" in summary["scope"]
     with (out / "samples.csv").open(encoding="utf-8-sig", newline="") as f:
         rows = list(csv.DictReader(f))
     assert len(set(r["sample_id"] for r in rows)) == len(rows) == 50

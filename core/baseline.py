@@ -1,4 +1,4 @@
-"""组长算法入口。每个模态、每种特征配置分别建立一个模型。"""
+"""按模态和特征配置独立训练分类器和检索索引。"""
 from dataclasses import dataclass
 
 import numpy as np

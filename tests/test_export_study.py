@@ -1,4 +1,4 @@
-"""从实际的本地数字练习检查导出，临时目录之外不产生文件。"""
+"""在临时目录验证评估结果导出。"""
 import csv
 from types import SimpleNamespace
 
@@ -24,7 +24,7 @@ def _read(folder, name):
 
 def test_export_full_study(tmp_path):
     report = _run(5)
-    out = export_study([report], tmp_path / "课程结果")
+    out = export_study([report], tmp_path / "评估结果")
     queries = _read(out, "queries")
     candidates = _read(out, "candidates")
     summary = _read(out, "retrieval")

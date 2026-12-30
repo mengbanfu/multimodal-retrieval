@@ -1,4 +1,4 @@
-"""把数字练习的一次 KNN 决策画出来。每次均从训练数据重新计算邻居和距离。"""
+"""绘制手写数字查询的 KNN 近邻与距离。"""
 import argparse
 from pathlib import Path
 
@@ -29,7 +29,7 @@ def plot_case(sample="digit_283"):
                  fontproperties=font, weight=weight)
 
     text(.045, .897, f"真实标签 {truth}   /   KNN 预测 {answer.label}", 20, weight="bold")
-    text(.955, .89, "手写数字练习   ·   标准化后的欧氏距离", 11, "#51657e", "right")
+    text(.955, .89, "手写数字   ·   标准化后的欧氏距离", 11, "#51657e", "right")
     for col, x in enumerate([.145, .395, .625, .855]):
         is_query = col == 0
         row = None if is_query else positions[col - 1]

@@ -58,7 +58,7 @@ def _file_path(root: Path, modality: str, row: dict) -> Path:
 
 
 def check(root: Path, modality: str, full: bool = False) -> list[str]:
-    """返回错误列表。默认检查每类 3 条的联调集，full 检查正式交付。"""
+    """返回错误列表。默认每类至少 3 个来源，full 额外验证数量和划分。"""
     if modality not in PREFIX:
         return ["modality 应为 image 或 audio"]
     root = Path(root).resolve()
@@ -120,7 +120,7 @@ def check(root: Path, modality: str, full: bool = False) -> list[str]:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("modality", choices=PREFIX)
-    parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1], help="lab4 目录")
+    parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1], help="项目根目录")
     parser.add_argument("--full", action="store_true",
                         help=f"正式检查，要求每类至少 {MIN_PER_CLASS} 个来源、三个集合齐全")
     args = parser.parse_args()
@@ -128,7 +128,7 @@ def main() -> int:
     if errors:
         print(*errors, sep="\n")
         return 1
-    stage = "正式" if args.full else "联调"
+    stage = "完整" if args.full else "基础"
     print(f"{args.modality} {stage}数据检查通过")
     return 0
 

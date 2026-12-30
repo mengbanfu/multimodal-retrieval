@@ -2,7 +2,7 @@
 setlocal
 cd /d "%~dp0"
 if not exist ".venv\Scripts\python.exe" (
-  echo Run setup.cmd first.
+  echo Run setup.cmd to install the preview dependencies.
   pause
   exit /b 1
 )

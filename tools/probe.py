@@ -1,4 +1,4 @@
-"""组长联调。无参数检查合成向量，指定模态时只读取 train 和 val 的特征。"""
+"""用合成向量检查检索流程，或在指定模态的验证集上评估。"""
 import argparse
 
 import numpy as np
@@ -6,7 +6,7 @@ import numpy as np
 from core.baseline import Baseline
 from shared.adapter import Adapter
 from shared.spec import DIMS, LABELS, SEED
-from tools.study_data import course_splits
+from tools.study_data import media_splits
 
 
 def smoke():
@@ -25,7 +25,7 @@ def smoke():
 def validate(modality, feature):
     adapter = Adapter(modality)
     try:
-        (train, val, _), _paths = course_splits(adapter, feature)
+        (train, val, _), _paths = media_splits(adapter, feature)
     except ValueError as exc:
         raise SystemExit(str(exc)) from None
     model = Baseline().fit(train.x, train.y, train.ids)

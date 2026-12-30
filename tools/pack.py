@@ -1,4 +1,4 @@
-"""只打包指定模态的代码、手册材料和已登记数据。不发送文件。"""
+"""导出指定模态的代码、清单、原始样本和附加文件。"""
 import argparse
 import csv
 from datetime import datetime
@@ -31,7 +31,7 @@ def members(root: Path, modality: str):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("modality", choices=DIMS)
-    parser.add_argument("--pilot", action="store_true", help="首次联调，只查信息接口及每类三份数据")
+    parser.add_argument("--pilot", action="store_true", help="只检查元数据接口及每类至少三个来源")
     args = parser.parse_args()
     m = args.modality
     module = importlib.import_module(f"{m}.api")
@@ -46,7 +46,7 @@ def main():
     with ZipFile(output, "x", compression=ZIP_DEFLATED) as z:
         for name in names:
             z.write(ROOT / name, name)
-    print(f"[OK] {output} · {len(names)} 个文件。发送前请检查来源授权、报告和截图。")
+    print(f"[OK] {output} · {len(names)} 个文件。存档含原始样本，请按素材许可使用。")
 
 
 if __name__ == "__main__":

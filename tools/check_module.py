@@ -1,4 +1,4 @@
-"""独立验收一个模态的公开接口。所有合成样本和输出只存在于临时目录。"""
+"""用临时合成样本检查指定模态的公开接口。"""
 
 import argparse
 import importlib
@@ -80,15 +80,15 @@ def _transforms(transform, extract, src, modality, size):
 
 
 def check(module, modality: str, stage: str = "all"):
-    """单项允许开发中的模块。全部验收还要求显式声明 READY = True。"""
+    """单项检查可独立运行。完整检查要求 READY = True。"""
     if modality not in DIMS or stage not in STAGES:
-        raise ValueError("请检查模态和验收阶段")
+        raise ValueError("请检查模态和检查项")
     if stage == "all":
         _require(getattr(module, "READY", False) is True,
                  f"{modality}/api.py 尚未声明 READY = True。开发时可先用 --stage info 等单项检查。")
     dims = DIMS[modality].copy()
     total = dims.pop("all")
-    with TemporaryDirectory(prefix="lab4_") as folder:
+    with TemporaryDirectory(prefix="media_check_") as folder:
         src, expected = _fixture(Path(folder), modality)
         original = src.read_bytes()
         missing = src.with_name("不存在" + src.suffix)

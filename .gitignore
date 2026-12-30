@@ -16,5 +16,6 @@ data/*/manifest.*.bak*
 data/*/manifest.before-split.csv
 artifacts/
 returns/
+handoff/
 ccfa-workfiles/
 *.zip

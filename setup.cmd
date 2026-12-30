@@ -19,7 +19,7 @@ if errorlevel 1 goto nopython
 if errorlevel 1 goto failed
 ".venv\Scripts\python.exe" -X utf8 -m tools.doctor
 if errorlevel 1 goto failed
-echo [OK] Lab 4 environment is ready.
+echo [OK] Multimodal Retrieval environment is ready.
 if not "%~1"=="--quiet" pause
 exit /b 0
 :nopython

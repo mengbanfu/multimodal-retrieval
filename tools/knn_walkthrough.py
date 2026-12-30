@@ -1,4 +1,4 @@
-"""第一课。用五个教学点手写 KNN 的核心步骤，再和项目模型核对。"""
+"""对比标准化前后的 KNN 排序，并与 scikit-learn 结果核对。"""
 import argparse
 
 import numpy as np
@@ -23,8 +23,7 @@ def manual_knn(train, labels, q, k):
 
 
 def run(neighbors=3, top_k=3):
-    print("第一课 · 五个虚构样本，两个数值特征。查询点 Q =", Q.tolist())
-    print("先猜一下，离 Q 最近的样本是哪一个？")
+    print("5 个合成样本，2 个特征。查询点 Q =", Q.tolist())
     model = Baseline(neighbors=neighbors).fit(X, Y, IDS)
     raw, d0, order0 = manual_knn(X, Y, Q, neighbors)
     z = model.transform(Q[None, :])[0]

@@ -14,7 +14,7 @@ class PrepareTests(unittest.TestCase):
     def setUp(self):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
-        self.root = Path(folder.name) / "小组测试"
+        self.root = Path(folder.name) / "数据目录"
 
     def samples(self, modality, n):
         base = self.root / "data" / modality

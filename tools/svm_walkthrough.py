@@ -1,4 +1,4 @@
-"""第二课。只取 2 和 3 单独建一台二分类 SVM，手算一个决策分数并和库实现核对。"""
+"""逐项计算 RBF 核的支持向量贡献，核对二分类 SVM 决策分数。"""
 import argparse
 
 import numpy as np
@@ -35,7 +35,7 @@ def walkthrough(sample="digit_283", c=1.0):
     if predicted != svm.predict(z[None, :])[0]:
         raise RuntimeError("手算标签与库的结果不一致")
 
-    print(f"教学子任务 · 2 对 3 · C={c:g} · 训练 {len(model.train)} 个 · 支持向量 {len(terms)} 个")
+    print(f"二分类 SVM · 2 对 3 · C={c:g} · 训练 {len(model.train)} 个 · 支持向量 {len(terms)} 个")
     print(f"样本 {sample}，真实标签 {val.y[i]}，gamma={gamma:.6f}")
     print("按贡献绝对值展示前 3 项。最后求和使用全部支持向量。")
     for j in np.argsort(-np.abs(terms))[:3]:

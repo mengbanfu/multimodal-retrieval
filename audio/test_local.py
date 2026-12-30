@@ -1,4 +1,4 @@
-"""请在这个文件里补充测试。运行 python -m pytest audio -q。"""
+"""音频模块测试。"""
 import pytest
 
 from .api import inspect_audio

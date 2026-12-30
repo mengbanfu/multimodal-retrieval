@@ -26,7 +26,7 @@ def _digits():
     return normal, abnormal
 
 
-def _course(engine, root):
+def _media(engine, root):
     modality = engine.source
     errors = check(root, modality, full=True)
     if errors:
@@ -56,10 +56,10 @@ def run_check(engine, out: Path, root=ROOT) -> dict:
         if engine.feature != "all":
             raise ValueError("手写数字演示要求使用 all 特征模型")
         normal, abnormal = _digits()
-        scope = "教学演示。正常为手写数字 0～4，类别外为 5～9，各类 5 个。"
+        scope = "正常样本为手写数字 0～4，类别外为 5～9，各类 5 个。"
     elif engine.source in ("image", "audio"):
-        normal, abnormal = _course(engine, Path(root).resolve())
-        scope = "课程数据。正常为五类测试集，类别外来自单独登记的人工样本。"
+        normal, abnormal = _media(engine, Path(root).resolve())
+        scope = "正常样本来自五类测试集，类别外样本单独登记。"
     else:
         raise ValueError("仅支持 digits、image 或 audio")
 

@@ -1,4 +1,4 @@
-"""同一个算法入口，两种数据来源。练习数据不落入课程 data/。"""
+"""加载内置手写数字或本地媒体清单，并生成可复现的扰动。"""
 import csv
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -26,7 +26,7 @@ def digit_view(batch, feature):
 
 
 def digits_splits(include_test=False):
-    """使用安装包自带的 0～4，按每类 15/5/5 模拟课设数据量。"""
+    """使用手写数字 0～4，每类按 15/5/5 划分。"""
     x, y = load_digits(n_class=5, return_X_y=True)
     rng = np.random.default_rng(SEED)
     index = np.stack([rng.permutation(np.flatnonzero(y == c))[:25] for c in range(5)])
@@ -39,11 +39,11 @@ def digits_splits(include_test=False):
     return part(0, 15), part(15, 20), part(20, 25) if include_test else None
 
 
-def course_splits(adapter, feature, include_test=False, root=ROOT):
+def media_splits(adapter, feature, include_test=False, root=ROOT):
     """仅对指定集合调用特征函数。数据检查会校验原始文件与来源。"""
     m = adapter.name
     if not adapter.api.READY:
-        raise ValueError(f"{m} 尚未完成。请先用 digits 练习，不会自动替换真实数据。")
+        raise ValueError(f"{m} 尚未完成。设置 READY = True 后才能加载媒体特征。")
     if feature not in DIMS[m]:
         raise ValueError(f"{m} 可用特征为 {list(DIMS[m])}")
     errors = check(root, m, full=True)
@@ -66,7 +66,7 @@ def course_splits(adapter, feature, include_test=False, root=ROOT):
 def perturbations(clean, adapter=None, paths=None, feature="all"):
     """一次只改一个因素。保持查询顺序和标签，分类器与检索库保持冻结。"""
     if adapter is None:
-        # 数字像素范围为 0～16。相同噪声方向，不同强度。仅限练习。
+        # 数字像素范围为 0～16。相同噪声方向，不同强度。仅用于 digits。
         epsilon = np.random.default_rng(SEED).standard_normal(clean.x.shape)
         for sigma in (1, 3, 5):
             x = np.clip(clean.x + sigma * epsilon, 0, 16).astype(np.float32)
@@ -77,7 +77,7 @@ def perturbations(clean, adapter=None, paths=None, feature="all"):
         for level in levels:
             suffix = ".wav" if adapter.name == "audio" else (".jpg" if op == "jpeg" else ".png")
             vectors = []
-            with TemporaryDirectory(prefix="lab4_") as folder:
+            with TemporaryDirectory(prefix="media_eval_") as folder:
                 for sid in clean.ids:
                     # 不同样本使用不同噪声，同一编号跨强度与特征配置复用随机序列。
                     seed = zlib.crc32(sid.encode("utf-8"), SEED)

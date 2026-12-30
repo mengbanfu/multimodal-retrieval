@@ -1,4 +1,4 @@
-"""只检验验收工具本身。下列替身数据不参与模型训练或正式评估。"""
+"""使用临时样本测试媒体接口检查器。"""
 
 from types import SimpleNamespace
 import unittest
